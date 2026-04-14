@@ -1,5 +1,4 @@
 import 'package:buildorado/features/home/presentation/home_palette.dart';
-import 'package:buildorado/features/splash/presentation/widgets/splash_logo_mark.dart';
 import 'package:flutter/material.dart';
 
 class SplashBranding extends StatelessWidget {
@@ -47,7 +46,7 @@ class SplashBranding extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SplashLogoMark(rotation: rotation),
+              // SplashLogoMark(rotation: rotation),
               const SizedBox(height: 28),
               ShaderMask(
                 shaderCallback: (bounds) => const LinearGradient(
@@ -59,7 +58,7 @@ class SplashBranding extends StatelessWidget {
                   ],
                 ).createShader(bounds),
                 child: const Text(
-                  'BUILDORO',
+                  'BUILDORADO',
                   style: TextStyle(
                     fontSize: 38,
                     fontWeight: FontWeight.w800,

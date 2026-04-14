@@ -1,54 +1,29 @@
-import 'package:buildorado/features/home/presentation/home_palette.dart';
+import 'package:buildorado/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
-class SplashLoaderSection extends StatelessWidget {
-  const SplashLoaderSection({
-    super.key,
-    required this.progress,
-  });
-
-  final Animation<double> progress;
+class SplashLoader extends StatelessWidget {
+  const SplashLoader({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Container(
-          width: 120,
-          height: 2,
-          decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: .1),
-            borderRadius: BorderRadius.circular(2),
-          ),
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: AnimatedBuilder(
-              animation: progress,
-              builder: (context, child) {
-                return FractionallySizedBox(
-                  widthFactor: Curves.easeInOut.transform(progress.value),
-                  child: child,
-                );
-              },
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(2),
-                  gradient: const LinearGradient(
-                    colors: [HomePalette.primary, HomePalette.cyan],
-                  ),
-                ),
-              ),
-            ),
+        SizedBox(
+          width: 80,
+          child: LinearProgressIndicator(
+            minHeight: 2,
+            backgroundColor: AppColors.gold.withOpacity(0.2),
+            valueColor: const AlwaysStoppedAnimation(AppColors.gold),
           ),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 10),
         Text(
-          'LOADING YOUR DASHBOARD...',
+          "Loading your dashboard",
           style: TextStyle(
             fontSize: 10,
             letterSpacing: 2,
-            fontWeight: FontWeight.w500,
-            color: Colors.white.withValues(alpha: .3),
+            color: AppColors.primaryDark.withOpacity(0.5),
+            fontStyle: FontStyle.italic,
           ),
         ),
       ],
